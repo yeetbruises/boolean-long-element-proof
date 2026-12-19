@@ -82,12 +82,6 @@ cd computations && ./run_all.sh
 cd paper && pdflatex quotient_long_element.tex && pdflatex quotient_long_element.tex
 ```
 
-## Status
-
-Not peer reviewed. As of 19 December 2026 (UTC) I found no other public solution of these
-problems: arXiv shows only v1 of 2612.27754 and no follow-ups, and the problem does not appear in
-the public AI problem-solving repositories I checked. That cannot rule out unpublished work.
-
 ## AI disclosure
 
 The proofs, Lean code, computations and text in this repository were produced by the AI model

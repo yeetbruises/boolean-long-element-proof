@@ -1,0 +1,27 @@
+n=4 involution, 1 transp.        |G|=  2  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['all reduced homology zero']   SAME
+n=4 involution, 2 transp.        |G|=  2  Δ(Q̄): ['H~_2: Z^1']   Δ(B̄)/G: ['H~_2: Z^1']   SAME
+n=5 involution, 1 transp.        |G|=  2  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['all reduced homology zero']   SAME
+n=5 involution, 2 transp.        |G|=  2  Δ(Q̄): ['H~_3: Z^1']   Δ(B̄)/G: ['H~_3: Z^1']   SAME
+n=6 involution, 1 transp.        |G|=  2  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['all reduced homology zero']   SAME
+n=6 involution, 2 transp.        |G|=  2  Δ(Q̄): ['H~_4: Z^1']   Δ(B̄)/G: ['H~_4: Z^1']   SAME
+n=6 involution, 3 transp.        |G|=  2  Δ(Q̄): ['H~_3: Z^0 + (2-torsion x1)']   Δ(B̄)/G: ['H~_3: Z^0 + (2-torsion x1)']   SAME
+n=7 involution, 1 transp.        |G|=  2  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['all reduced homology zero']   SAME
+n=7 involution, 2 transp.        |G|=  2  Δ(Q̄): ['H~_5: Z^1']   Δ(B̄)/G: ['H~_5: Z^1']   SAME
+n=7 involution, 3 transp.        |G|=  2  Δ(Q̄): ['H~_4: Z^0 + (2-torsion x1)']   Δ(B̄)/G: ['H~_4: Z^0 + (2-torsion x1)']   SAME
+n=3 cyclic rotation C_n          |G|=  3  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_1: Z^1']   *** DIFFERENT ***
+n=4 cyclic rotation C_n          |G|=  4  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_1: Z^0 + (2-torsion x1)']   *** DIFFERENT ***
+n=5 cyclic rotation C_n          |G|=  5  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_3: Z^1']   *** DIFFERENT ***
+n=6 cyclic rotation C_n          |G|=  6  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_3: Z^0 + (2-torsion x1)']   *** DIFFERENT ***
+n=7 cyclic rotation C_n          |G|=  7  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_5: Z^1']   *** DIFFERENT ***
+n=4 3-cycle                      |G|=  3  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_2: Z^1']   *** DIFFERENT ***
+n=4 4-cycle                      |G|=  4  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_1: Z^0 + (2-torsion x1)']   *** DIFFERENT ***
+n=4 Klein (12),(34)              |G|=  4  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['all reduced homology zero']   SAME
+n=5 3-cycle                      |G|=  3  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_3: Z^1']   *** DIFFERENT ***
+n=5 4-cycle                      |G|=  4  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_2: Z^0 + (2-torsion x1)']   *** DIFFERENT ***
+n=5 Klein (12),(34)              |G|=  4  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['all reduced homology zero']   SAME
+n=6 3-cycle                      |G|=  3  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_4: Z^1']   *** DIFFERENT ***
+n=6 4-cycle                      |G|=  4  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_3: Z^0 + (2-torsion x1)']   *** DIFFERENT ***
+n=6 Klein (12),(34)              |G|=  4  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['all reduced homology zero']   SAME
+n=7 3-cycle                      |G|=  3  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_5: Z^1']   *** DIFFERENT ***
+n=7 4-cycle                      |G|=  4  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['H~_4: Z^0 + (2-torsion x1)']   *** DIFFERENT ***
+n=7 Klein (12),(34)              |G|=  4  Δ(Q̄): ['all reduced homology zero']   Δ(B̄)/G: ['all reduced homology zero']   SAME

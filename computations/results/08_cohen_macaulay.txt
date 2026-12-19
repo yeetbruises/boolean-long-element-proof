@@ -1,0 +1,23 @@
+n=2 p=3: intervals checked 3, violating CM: 0
+n=2 p=5: intervals checked 3, violating CM: 0
+n=2 p=2: intervals checked 3, violating CM: 0
+n=3 p=3: intervals checked 12, violating CM: 0
+n=3 p=5: intervals checked 12, violating CM: 0
+n=3 p=2: intervals checked 12, violating CM: 0
+n=4 p=3: intervals checked 33, violating CM: 0
+n=4 p=5: intervals checked 33, violating CM: 0
+n=4 p=2: intervals checked 33, violating CM: 0
+n=5 p=3: intervals checked 109, violating CM: 0
+n=5 p=5: intervals checked 109, violating CM: 0
+n=5 p=2: intervals checked 109, violating CM: 0
+n=6 p=3: intervals checked 312, violating CM: 0
+n=6 p=5: intervals checked 312, violating CM: 0
+   non-CM interval: (0, 0) (63, 63) betti {3: 1, 4: 1} top 4
+n=6 p=2: intervals checked 312, violating CM: 1
+n=7 p=3: intervals checked 972, violating CM: 0
+n=7 p=5: intervals checked 972, violating CM: 0
+   non-CM interval: (0, 0) (119, 119) betti {3: 1, 4: 1} top 4
+   non-CM interval: (0, 0) (127, 127) betti {4: 1, 5: 1} top 5
+   non-CM interval: (8, 8) (127, 127) betti {3: 1, 4: 1} top 4
+n=7 p=2: intervals checked 972, violating CM: 3
+n=8 p=3: intervals checked 2877, violating CM: 0

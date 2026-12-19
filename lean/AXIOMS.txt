@@ -1,0 +1,23 @@
+'QuotientPoset.InvPoset.fixed_of_comparable' does not depend on any axioms
+'QuotientPoset.InvPoset.condB' depends on axioms: [propext]
+'QuotientPoset.InvPoset.qle_antisymm' does not depend on any axioms
+'QuotientPoset.InvPoset.lift_chain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientPoset.InvPoset.phi_mono' does not depend on any axioms
+'QuotientPoset.InvPoset.fiber_rep' does not depend on any axioms
+'QuotientPoset.InvPoset.ident_subset' does not depend on any axioms
+'QuotientPoset.InvPoset.meet_fixed' does not depend on any axioms
+'QuotientPoset.InvPoset.meet_ideal' does not depend on any axioms
+'QuotientPoset.InvPoset.wImg_insert' does not depend on any axioms
+'QuotientPoset.properPoset_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientPoset.w0_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientPoset.R_iff_interval' depends on axioms: [propext, Quot.sound]
+'QuotientPoset.RPoset_star' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientPoset.chain_in_piece' does not depend on any axioms
+'QuotientPoset.cases_exhaustive' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientPoset.case2_cone' depends on axioms: [propext, Quot.sound]
+'QuotientPoset.case3_cone' depends on axioms: [propext, Quot.sound]
+'QuotientPoset.case4a_disjoint' does not depend on any axioms
+'QuotientPoset.case4b_least' depends on axioms: [propext, Quot.sound]
+'QuotientPoset.case4b_greatest' depends on axioms: [propext, Quot.sound]
+'QuotientPoset.hmFormula_eq_joinFormula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'QuotientPoset.bowtie_not_star' depends on axioms: [propext]

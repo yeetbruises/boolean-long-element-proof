@@ -1,0 +1,6 @@
+name = "QuotientPoset"
+version = "0.1.0"
+defaultTargets = ["QuotientPoset"]
+
+[[lean_lib]]
+name = "QuotientPoset"

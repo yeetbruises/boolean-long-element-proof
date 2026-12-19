@@ -1,0 +1,5 @@
+n=3: checked 4 fibers K_y, non-acyclic: 0
+n=4: checked 8 fibers K_y, non-acyclic: 0
+n=5: checked 18 fibers K_y, non-acyclic: 0
+n=6: checked 34 fibers K_y, non-acyclic: 0
+n=7: checked 70 fibers K_y, non-acyclic: 0

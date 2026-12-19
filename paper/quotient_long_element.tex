@@ -1,0 +1,619 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{corollaryC}{Corollary C}
+\newtheorem*{theoremD}{Theorem D}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\RP}{\mathbb{RP}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Ch}{\operatorname{Ch}}
+\newcommand{\rk}{\operatorname{rk}}
+\newcommand{\Bbar}{\overline{B}_n}
+\newcommand{\Pbar}{\overline{P}_n}
+\newcommand{\real}[1]{\lvert #1\rvert}
+\setlength{\emergencystretch}{3em}
+
+\title[The Boolean algebra modulo the long element]{The Boolean algebra modulo the long element:\\ a homotopy equivalence, and two conjectures\\ of Hallam and Machacek}
+\author{Vineet Saraf}
+\date{December 18, 2026}
+
+\begin{document}
+
+\begin{abstract}
+Hallam and Machacek studied the quotient $P_n=B_n/w_0$ of the Boolean algebra by the
+long element of the symmetric group. They asked whether the order complex
+$\Delta(\Pbar)$ of its proper part is homotopy equivalent to the geometric quotient
+$\Delta(\Bbar)/w_0\cong S^{\lceil n/2\rceil-2}*\RP^{\lfloor n/2\rfloor-1}$ of the type
+$A_{n-1}$ Coxeter complex (their Question~3.8), conjectured its integral homology
+(Conjecture~3.5), and conjectured that it is Cohen--Macaulay over every field of
+characteristic $\neq 2$ (Conjecture~3.7). We answer the question affirmatively and
+prove both conjectures. The main tool is a comparison theorem for quotients of
+posets by involutions: if an involution $w$ of a finite poset $P$ has the property
+that, for every $y$, the common lower bounds of $y$ and $w(y)$ either do not exist or
+have a greatest element, then $\Delta(P/w)\simeq \real{\Delta(P)}/w$. Everything holds for
+an arbitrary involution of $[n]$ in place of $w_0$. The order-theoretic part of the
+argument is formalized in Lean~4, and the results are confirmed by direct computer
+calculation for $n\le 10$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $B_n$ be the Boolean algebra of subsets of $[n]=\{1,\dots,n\}$ and let a subgroup
+$G\le S_n$ act on it. The \emph{quotient poset} $B_n/G$ has the $G$-orbits as elements, with
+$O\le O'$ if $X\subseteq X'$ for some $X\in O$, $X'\in O'$. Hallam and Machacek~\cite{HM}
+studied the case $G=\langle w_0\rangle$, where $w_0=[n,n-1,\dots,1]$ is the long element; we
+write $P_n=B_n/w_0$, and $\overline{P}$ for a bounded poset $P$ with its top and bottom
+removed, so $\Pbar=\Bbar/w_0$. Besides enumerative results, they found that
+$\Delta(\Pbar)$ is shellable for $n\le 5$, is not a pseudomanifold for $n\ge 4$, and
+made the following conjectures (stated here in their notation).
+
+\medskip\noindent\textbf{Conjecture 3.5 of \cite{HM}.} \emph{If $n\ge 6$, then}
+\[
+\widetilde H_i(\Delta(\Pbar),\Z)=
+\begin{cases}
+\Z & \text{if } i=n-2 \text{ and } n \bmod 4\in\{0,1\},\\
+\Z/2\Z & \text{if } \lceil n/2\rceil\le i<n-2 \text{ and } i\equiv\lceil n/2\rceil \pmod 2,\\
+0 & \text{otherwise.}
+\end{cases}
+\]
+
+\noindent\textbf{Conjecture 3.7 of \cite{HM}.} \emph{If $n>0$, then $\Delta(\Pbar)$ is
+Cohen--Macaulay over every field $k$ whose characteristic is not $2$.}
+
+\medskip\noindent\textbf{Question 3.8 of \cite{HM}.} \emph{Are $\Delta(\Pbar)$ and
+$\Delta(\Bbar)/w_0$ homotopy equivalent?}
+
+\medskip
+Here $\Delta(\Bbar)/w_0$ is the orbit space of the Coxeter complex
+$\real{\Delta(\Bbar)}\cong S^{n-2}$; Hallam and Machacek show
+$\Delta(\Bbar)/w_0\cong S^{\lceil n/2\rceil-2}*\RP^{\lfloor n/2\rfloor-1}$ and that its homology is
+the right-hand side of Conjecture~3.5, and they observe, using Reiner's
+work~\cite{Reiner}, that this geometric quotient is Cohen--Macaulay in characteristic
+$\neq 2$. The difficulty is that, for this action, taking the order complex does not
+commute with taking the quotient~\cite[Remark~1.2]{HM}, \cite{BK}: $\Delta(\Pbar)$ is genuinely
+different from $\Delta(\Bbar)/w_0$ (for instance, it is not a pseudomanifold).
+
+Our main result is a general comparison theorem. Throughout, $P$ is a finite poset and
+$w$ an involutive automorphism of $P$, and $G=\{1,w\}$. For $y\in P$ put
+\[
+  L(y)=P_{\le y}\cap P_{\le w(y)}=\{x\in P: x\le y \text{ and } x\le w(y)\}.
+\]
+We consider the hypothesis
+\begin{equation}\tag{$\star$}
+  \text{for every } y\in P, \text{ the set } L(y) \text{ is empty or has a greatest element.}
+\end{equation}
+
+\begin{theoremA}
+Let $w$ be an involutive automorphism of a finite poset $P$ satisfying $(\star)$. Then
+$\real{\Delta(P/G)}$ is homotopy equivalent to the orbit space $\real{\Delta(P)}/G$.
+\end{theoremA}
+
+For the Boolean algebra, $(\star)$ holds because $L(y)$ consists of the nonempty
+subsets of $y\cap w(y)$. This gives:
+
+\begin{theoremB}
+Let $\sigma\in S_n$ be an involution with $k\ge 1$ two-cycles. Then
+\[
+  \Delta(\Bbar/\sigma)\ \simeq\ \Delta(\Bbar)/\sigma\ \cong\ S^{\,n-k-2}*\RP^{\,k-1}.
+\]
+In particular $\Delta(\Pbar)\simeq\Delta(\Bbar)/w_0\cong
+S^{\lceil n/2\rceil-2}*\RP^{\lfloor n/2\rfloor-1}$ for all $n\ge 2$, so Question~3.8 of
+\cite{HM} has an affirmative answer.
+\end{theoremB}
+
+\begin{corollaryC}
+Conjecture~3.5 of \cite{HM} holds. In fact the displayed formula is valid for all
+$n\ge 2$.
+\end{corollaryC}
+
+\begin{theoremD}
+Let $\sigma\in S_n$ be an involution and $k$ a field with $\operatorname{char}k\neq 2$. Then
+$\Delta(\overline{B_n/\sigma})$ is Cohen--Macaulay over $k$. In particular
+Conjecture~3.7 of \cite{HM} holds.
+\end{theoremD}
+
+The hypothesis $(\star)$ cannot be dropped, and the analogue of Theorem~A fails for
+groups of order~$3$ (Section~\ref{sec:examples}). The combinatorial lemmas behind
+Theorems~A and~D are formalized in Lean~4; Section~\ref{sec:verification} lists exactly
+what is and is not machine-checked, together with independent computer calculations.
+
+\subsection*{Conventions}
+$S^{-1}=\emptyset$, $X*\emptyset=X$, and $\RP^0$ is a point. For $a\ge 0$,
+$S^a*X\cong\Sigma^{a+1}X$ (iterated unreduced suspension). All posets are finite.
+$\Delta(P)$ is the simplicial complex of nonempty chains of $P$ and $\real{\cdot}$ denotes
+geometric realization; we often write $\Delta(P)$ for $\real{\Delta(P)}$ when no
+confusion can arise. $P_{\le y}=\{x\in P:x\le y\}$.
+
+\section{Preliminaries}
+
+Let a finite group $G$ act on $P$ by order automorphisms. The quotient $P/G$ is
+defined as above: $[x]\le[y]$ iff $x\le gy$ for some $g\in G$.
+
+\begin{lemma}\label{lem:comparable}
+Let $g$ be an automorphism of finite order of $P$. If $x$ and $g(x)$ are comparable,
+then $g(x)=x$.
+\end{lemma}
+
+\begin{proof}
+If $x<g(x)$, then applying $g$ repeatedly gives $x<g(x)<g^2(x)<\cdots<g^m(x)=x$, where
+$m$ is the order of $g$; this is impossible. The case $g(x)<x$ is symmetric.
+\end{proof}
+
+\begin{lemma}\label{lem:quotient}
+\textup{(a)} $P/G$ is a partial order. \textup{(b)} Every chain $[x_0]<[x_1]<\dots<[x_k]$
+of $P/G$ lifts to a chain $y_0<y_1<\dots<y_k$ of $P$ with $y_i\in[x_i]$.
+\end{lemma}
+
+\begin{proof}
+(a) Reflexivity is clear. If $x\le gy$ and $y\le hz$ then $x\le gy\le ghz$, which gives
+transitivity. If $x\le gy$ and $y\le hx$, then $x\le gy\le ghx$, so $ghx=x$ by
+Lemma~\ref{lem:comparable}, hence $x\le gy\le x$ and $x=gy$, so $[x]=[y]$.
+(b) Put $y_0=x_0$. If $y_i\in[x_i]$ has been chosen, then $[y_i]<[x_{i+1}]$ gives
+$g$ with $y_i\le g x_{i+1}$; put $y_{i+1}=gx_{i+1}$. The inequalities are strict because
+different orbits are involved.
+\end{proof}
+
+Let $\Ch(P)$ be the poset of nonempty chains of $P$, ordered by inclusion; $G$ acts on it,
+and $\Delta(\Ch(P))$ is the barycentric subdivision of $\Delta(P)$.
+
+\begin{lemma}[regularity]\label{lem:regular}
+\textup{(a)} If $\sigma\in\Ch(P)$, $g\in G$ and $\sigma\cup g\sigma$ is a chain, then $g$ fixes
+$\sigma$ pointwise.
+\textup{(b)} Let $\sigma_0\subsetneq\cdots\subsetneq\sigma_k$ in $\Ch(P)$ and $g_0,\dots,g_k\in G$
+be such that $g_0\sigma_0\subsetneq\cdots\subsetneq g_k\sigma_k$. Then $g_i\sigma_i=g_k\sigma_i$
+for all $i$.
+\end{lemma}
+
+\begin{proof}
+(a) Each $x\in\sigma$ is comparable with $gx$, so $gx=x$ by Lemma~\ref{lem:comparable}.
+(b) Both $g_i\sigma_i$ and $g_k\sigma_i$ lie in the chain $g_k\sigma_k$. With
+$h=g_ig_k^{-1}$ and $\tau=g_k\sigma_i$ we get that $\tau\cup h\tau$ is a chain, so by (a)
+$h\tau=\tau$, that is, $g_i\sigma_i=g_k\sigma_i$.
+\end{proof}
+
+\begin{proposition}\label{prop:subdivision}
+For every finite $G$-poset $P$ there is a homeomorphism
+$\real{\Delta(\Ch(P)/G)}\cong\real{\Delta(P)}/G$. It is natural for $G$-invariant subposets
+$Q\subseteq P$: it restricts to the corresponding homeomorphism for $Q$, and
+$\Delta(\Ch(Q)/G)$ is the full subcomplex of $\Delta(\Ch(P)/G)$ on the vertex set
+$\Ch(Q)/G$.
+\end{proposition}
+
+\begin{proof}
+The barycentric homeomorphism $\real{\Delta(\Ch(P))}\to\real{\Delta(P)}$ (sending the vertex
+$\sigma$ to the barycentre of $\real{\sigma}$ and extended affinely) is $G$-equivariant, so it
+induces $\real{\Delta(\Ch(P))}/G\cong\real{\Delta(P)}/G$. The order-preserving map
+$\Ch(P)\to\Ch(P)/G$ induces a simplicial map $\pi$ whose realization is constant on
+$G$-orbits, hence a continuous map $\bar\pi:\real{\Delta(\Ch(P))}/G\to\real{\Delta(\Ch(P)/G)}$.
+It is surjective because chains of $\Ch(P)/G$ lift (Lemma~\ref{lem:quotient}(b) applied
+to the $G$-poset $\Ch(P)$) and $\pi$ is affine on simplices. It is injective: the
+vertices of a simplex $\sigma_0\subsetneq\dots\subsetneq\sigma_k$ of $\Delta(\Ch(P))$ have
+different sizes, hence lie in different orbits, so $\pi$ is injective on each closed
+simplex; if two points $p,p'$ have the same image, they therefore lie in the relative
+interiors of simplices $\{\sigma_i\}$, $\{\sigma'_i\}$ with $[\sigma'_i]=[\sigma_i]$ and equal
+barycentric coordinates. Writing $\sigma'_i=g_i\sigma_i$, Lemma~\ref{lem:regular}(b) gives
+$\sigma'_i=g_k\sigma_i$ for all $i$, so $p'=g_kp$. A continuous bijection from a compact space
+to a Hausdorff space is a homeomorphism. Naturality is clear from the construction,
+since $\Ch(Q)/G$ is the induced subposet of $\Ch(P)/G$ on the orbits of chains of $Q$.
+\end{proof}
+
+We use three standard facts.
+
+\begin{theorem}[Quillen's fiber lemma {\cite[Prop.~1.6]{Quillen}}, {\cite[Thm.~10.5]{Bjorner}}]\label{thm:quillen}
+Let $f:X\to Y$ be an order-preserving map of finite posets such that
+$\Delta(f^{-1}(Y_{\le y}))$ is contractible for every $y\in Y$. Then $f$ induces a homotopy
+equivalence $\real{\Delta(X)}\simeq\real{\Delta(Y)}$.
+\end{theorem}
+
+\begin{lemma}[{\cite[Props.~0.16, 0.17]{Hatcher}}]\label{lem:collapse}
+If $(X,A)$ is a CW pair and $A$ is contractible, the quotient map $X\to X/A$ is a homotopy
+equivalence.
+\end{lemma}
+
+\begin{lemma}\label{lem:cone}
+Let $Q$ be a finite $G$-poset with a greatest element $z$. Then $z$ is $G$-fixed and
+$\real{\Delta(Q)}/G$ is contractible.
+\end{lemma}
+
+\begin{proof}
+Automorphisms preserve greatest elements. Every simplex of $\Delta(Q)$ together with $z$
+spans a simplex, so $H(p,t)=(1-t)p+tz$ is a contraction of $\real{\Delta(Q)}$. It is
+$G$-equivariant because $G$ acts affinely on simplices and fixes $z$, so it descends to a
+contraction of $\real{\Delta(Q)}/G$ (as $[0,1]$ is locally compact, $(\real{\Delta(Q)}\times[0,1])/G
+=(\real{\Delta(Q)}/G)\times[0,1]$).
+\end{proof}
+
+\section{The comparison theorem}
+
+\begin{proof}[Proof of Theorem~A]
+Let $G=\{1,w\}$ and define
+\[
+  \varphi:\Ch(P)/G\longrightarrow P/G,\qquad [\sigma]\longmapsto[\max\sigma].
+\]
+This is well defined since $\max(g\sigma)=g\max\sigma$, and order-preserving since
+$\sigma\subseteq g\tau$ implies $\max\sigma\le g\max\tau$. By
+Proposition~\ref{prop:subdivision} and Theorem~\ref{thm:quillen} it suffices to show that
+for each $y\in P$ the fibre $\Phi_y=\varphi^{-1}((P/G)_{\le[y]})$ has contractible order
+complex.
+
+\emph{Step 1: the fibre.} Let $D_y=P_{\le y}\cup P_{\le w(y)}$, a $G$-invariant subposet.
+Since $[x]\le[y]$ iff $x\le y$ or $x\le w(y)$, a chain $\sigma$ satisfies $[\max\sigma]\le[y]$
+iff $\sigma\subseteq P_{\le y}$ or $\sigma\subseteq P_{\le w(y)}$, iff $\sigma\subseteq D_y$
+(a chain in $D_y$ has its maximum in $D_y$). Hence $\Phi_y=\Ch(D_y)/G$ as an induced subposet,
+and by Proposition~\ref{prop:subdivision}
+\[
+  \real{\Delta(\Phi_y)}\ \cong\ Y:=\real{\Delta(D_y)}/G.
+\]
+
+\emph{Step 2: $Y$ is contractible.} Let $A=\real{\Delta(P_{\le y})}$, a cone with apex
+$y$. Every chain of $D_y$ lies in $P_{\le y}$ or in $P_{\le w(y)}=w(P_{\le y})$, so
+$\real{\Delta(D_y)}=A\cup wA$, and $A\cap wA=\real{\Delta(L(y))}$ (an intersection of full
+subcomplexes). Let $q:\real{\Delta(D_y)}\to Y$ be the orbit map. Its restriction to $A$ is
+surjective, and for $a,a'\in A$ we have $q(a)=q(a')$ iff $a'=a$, or $a'=wa$ and then
+$a\in A\cap w^{-1}A=A\cap wA$.
+
+\emph{Case (i): $L(y)=\emptyset$.} Then $q|_A$ is a continuous bijection from a compact
+space onto a Hausdorff space, so $Y\cong A$ is contractible.
+
+\emph{Case (ii): $L(y)$ has a greatest element $z$}; this is where $(\star)$ is used. Since
+$L(w(y))=L(y)$, the involution $w$ permutes $L(y)$ and fixes $z$, and
+$L(y)=P_{\le z}$. Thus $C:=A\cap wA=\real{\Delta(P_{\le z})}$ is a $w$-invariant cone with
+$w$-fixed apex, and $q(C)=C/G$ is contractible by Lemma~\ref{lem:cone}. By the naturality in
+Proposition~\ref{prop:subdivision}, the homeomorphism $Y\cong\real{\Delta(\Ch(D_y)/G)}$ carries
+$q(C)$ onto the subcomplex $\real{\Delta(\Ch(P_{\le z})/G)}$, so $(Y,q(C))$ is a CW pair and
+Lemma~\ref{lem:collapse} gives $Y\simeq Y/q(C)$. Likewise $A\simeq A/C$. Finally, the
+composite $A\to Y\to Y/q(C)$ is a continuous surjection from a compact space onto a
+Hausdorff space whose only nontrivial point-preimage is $C$: for $a\in A\setminus C$, the
+point $q(a)$ has no other preimage in $A$ and does not lie in $q(C)$ (if $q(a)=q(c)$ with
+$c\in C$ then $a\in\{c,wc\}\subseteq C$). Hence $Y/q(C)\cong A/C$, and
+\[
+  Y\ \simeq\ Y/q(C)\ \cong\ A/C\ \simeq\ A\ \simeq\ \mathrm{pt}.
+\]
+(When $w(y)=y$ we have $z=y$ and $C=A$, and the argument still applies.)
+
+So every fibre is contractible, $\varphi$ induces a homotopy equivalence
+$\real{\Delta(\Ch(P)/G)}\simeq\real{\Delta(P/G)}$, and Proposition~\ref{prop:subdivision} finishes
+the proof.
+\end{proof}
+
+\begin{remark}\label{rem:canonical}
+In fact the canonical surjection $\real{\Delta(P)}/G\to\real{\Delta(P/G)}$, induced by
+$x\mapsto[x]$, is a homotopy equivalence. Indeed, the last-vertex map
+$\Ch(P)\to P$, $\sigma\mapsto\max\sigma$, is homotopic to the barycentric homeomorphism by the
+straight-line homotopy (for a point of the simplex $\sigma_0\subsetneq\dots\subsetneq\sigma_k$
+both images lie in $\real{\sigma_k}$), and this homotopy is $G$-equivariant.
+\end{remark}
+
+\section{The Boolean algebra modulo an involution}
+
+Let $\sigma\in S_n$ be an involution with $k\ge 1$ two-cycles. It acts on $B_n$ and on $\Bbar$.
+
+\begin{lemma}\label{lem:star-boolean}
+$(\Bbar,\sigma)$ satisfies $(\star)$.
+\end{lemma}
+
+\begin{proof}
+For $y\in\Bbar$, $L(y)$ is the set of nonempty $x\subseteq y\cap\sigma(y)$. It is empty if
+$y\cap\sigma(y)=\emptyset$; otherwise $y\cap\sigma(y)$ is a nonempty proper subset of $[n]$
+(it is contained in $y\ne[n]$), and it is the greatest element of $L(y)$.
+\end{proof}
+
+\begin{proposition}[{cf.~\cite[Section~3.3]{HM}}]\label{prop:geometric}
+$\real{\Delta(\Bbar)}/\sigma\cong S^{\,n-k-2}*\RP^{\,k-1}$.
+\end{proposition}
+
+\begin{proof}
+This is the argument of \cite[Section~3.3]{HM}, which treats $\sigma=w_0$. Let
+$V=\{x\in\mathbb{R}^n:\sum x_i=0\}$ with the permutation action. Since $\Bbar$ is the face poset of
+the boundary of the $(n-1)$-simplex, $\real{\Delta(\Bbar)}$ is its barycentric subdivision, and
+radial projection from the barycentre gives an $S_n$-equivariant homeomorphism
+$\real{\Delta(\Bbar)}\cong S(V)$, the unit sphere. The involution $\sigma$ acts orthogonally on $V$
+with eigenspaces $V^-$, spanned by the vectors $e_i-e_{\sigma(i)}$ for the $k$ two-cycles
+(so $\dim V^-=k$), and $V^+$, the $\sigma$-invariant vectors of sum zero
+(so $\dim V^+=(n-k)-1$, since the invariant vectors of $\mathbb{R}^n$ are constant on the $n-k$
+cycles of $\sigma$). Then $S(V)=S(V^+\oplus V^-)\cong S(V^+)*S(V^-)$ equivariantly, with
+$\sigma$ trivial on $S(V^+)$ and antipodal on $S(V^-)$, so
+$S(V)/\sigma\cong S(V^+)*(S(V^-)/\pm1)=S^{n-k-2}*\RP^{k-1}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~B]
+Combine Theorem~A, Lemma~\ref{lem:star-boolean} and Proposition~\ref{prop:geometric}. The long
+element $w_0$ is a product of $k=\lfloor n/2\rfloor$ two-cycles, and $n-\lfloor n/2\rfloor-2=
+\lceil n/2\rceil-2$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~C]
+By Theorem~B, $\Delta(\Pbar)\simeq\Sigma^{\lceil n/2\rceil-1}\RP^{\lfloor n/2\rfloor-1}$, so
+\[
+  \widetilde H_i(\Delta(\Pbar);\Z)\ \cong\ \widetilde H_{j}(\RP^{m};\Z),\qquad
+  m=\lfloor n/2\rfloor-1,\quad j=i-\lceil n/2\rceil+1 .
+\]
+Recall that $\widetilde H_j(\RP^m;\Z)$ is $\Z/2$ for odd $j<m$, is $\Z$ for $j=m$ odd, and
+vanishes otherwise~\cite[Example~2.42]{Hatcher}. Now $j=m$ iff $i=n-2$; $m$ is odd iff
+$n\bmod 4\in\{0,1\}$; and $j$ is odd with $0<j<m$ iff $\lceil n/2\rceil\le i<n-2$ and
+$i\equiv\lceil n/2\rceil\pmod 2$. This is the formula of Conjecture~3.5, for every $n\ge 2$.
+(This index bookkeeping is also checked in Lean, for all $n\ge 2$ and all $i$; see
+Section~\ref{sec:verification}.) For $n=4,5$ it gives the homology of $S^{n-2}$ and for $n=2,3$
+zero, in agreement with \cite[Prop.~3.3]{HM}.
+\end{proof}
+
+For example, $\Delta(\overline{P}_{10})$ has $\widetilde H_5\cong\widetilde H_7\cong\Z/2$ and no other
+homology. This is the smallest case with two torsion groups; it lies outside the range
+$6\le n\le 8$ checked in \cite{HM}, and we confirmed it by direct computation
+(Section~\ref{sec:verification}).
+
+\section{Cohen--Macaulayness}
+
+$P_n$, and more generally $B_n/\sigma$, is graded by $\rk[U]=|U|$. For a graded poset
+$\widehat P$ with bottom and top, the link in $\Delta(\overline{P})$ of a chain
+$c_1<\dots<c_j$ is the join $\Delta((\hat0,c_1))*\Delta((c_1,c_2))*\dots*\Delta((c_j,\hat1))$
+of order complexes of open intervals, and over a field
+$\widetilde H_{r}(K*L)\cong\bigoplus_{p+q=r-1}\widetilde H_p(K)\otimes\widetilde H_q(L)$~\cite{Milnor}.
+Hence, with the definition of Cohen--Macaulayness via links used in~\cite{HM} (Reisner's
+criterion; see \cite[Section~4.1]{Wachs}), it suffices to prove:
+
+\smallskip\noindent($\dagger$) \emph{every open interval $(x,y)$ of $B_n/\sigma$ satisfies
+$\widetilde H_i(\Delta((x,y));k)=0$ for $i\neq\rk y-\rk x-2$.}
+
+\begin{lemma}\label{lem:interval}
+Let $x=[S]<y=[T]$ in $B_n/\sigma$ with $S\subsetneq T$, and put
+\[
+  R=\{U\subseteq[n]:\ (S\subsetneq U\ \text{or}\ \sigma S\subsetneq U)\ \text{and}\ (U\subsetneq T\ \text{or}\ U\subsetneq\sigma T)\}.
+\]
+Then $R$ is $\sigma$-invariant, $(x,y)=R/\sigma$, and $(R,\sigma)$ satisfies $(\star)$. Hence
+$\Delta((x,y))\simeq\real{\Delta(R)}/\sigma$.
+\end{lemma}
+
+\begin{proof}
+One checks that $[S]<[U]$ iff $S\subsetneq U$ or $\sigma S\subsetneq U$. (The only point needing
+care is that $S\subsetneq U$ excludes $U=\sigma S$: otherwise $S\subsetneq\sigma S$, so $S$ would be
+comparable with $\sigma S$ and hence fixed by Lemma~\ref{lem:comparable}.) Similarly for
+$[U]<[T]$. So $R$ is the set of representatives of $(x,y)$, and the orders agree. For $(\star)$:
+if some $u\in R$ satisfies $u\subseteq y'$ and $u\subseteq\sigma y'$ for a given $y'\in R$, then
+$z=y'\cap\sigma y'$ contains $u$ (so it is strictly above $S$ or $\sigma S$) and is contained in $y'$
+(so it is strictly below $T$ or $\sigma T$); thus $z\in R$, and it is the greatest element of $L(y')$.
+Theorem~A applies.
+\end{proof}
+
+\begin{lemma}[transfer]\label{lem:transfer}
+Let $G=\{1,w\}$ act on a finite poset $R$ and let $\operatorname{char}k\ne2$. Then
+$\widetilde H_*(\real{\Delta(R)}/G;k)\cong\widetilde H_*(\Delta(R);k)^G$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:regular}(a), an element mapping a simplex to itself fixes it pointwise, and two
+distinct faces of one simplex lie in different orbits. Hence the orbit space is a regular CW
+complex whose cells are the orbits of simplices, and (orienting simplices by the order of $R$,
+which $G$ preserves) its cellular chain complex is the coinvariant complex
+$\widetilde C_*(\Delta(R);k)_G$. As $|G|$ is invertible in $k$, coinvariants are naturally isomorphic
+to invariants, and taking invariants is exact; so
+$\widetilde H_*(\widetilde C_G)\cong\widetilde H_*(\widetilde C)^G$. (See also \cite[Ch.~III]{Bredon}.)
+\end{proof}
+
+For $L\in\{S,\sigma S\}$ and $M\in\{T,\sigma T\}$ with $L\subsetneq M$ let
+$A_{L,M}=\{U: L\subsetneq U\subsetneq M\}$, an open interval of $B_n$ of rank
+$r=|T|-|S|$; its order complex is the proper part of a Boolean lattice of rank $r$, so
+$\Delta(A_{L,M})\cong S^{r-2}$.
+
+\begin{lemma}\label{lem:pieces}
+$\Delta(R)=\bigcup\Delta(A_{L,M})$, and exactly one of the following holds.
+\begin{enumerate}
+\item[(1)] $\sigma S=S$, $\sigma T=T$: $R=A_{S,T}$.
+\item[(2)] $\sigma S\neq S$, $\sigma T=T$: $R=A_{S,T}\cup A_{\sigma S,T}$; $\sigma$ interchanges the two
+pieces, and their intersection is empty or has least element $S\cup\sigma S$.
+\item[(3)] $\sigma S=S$, $\sigma T\ne T$: $R=A_{S,T}\cup A_{S,\sigma T}$; $\sigma$ interchanges them, and
+their intersection is empty or has greatest element $T\cap\sigma T$.
+\item[(4a)] $\sigma S\ne S$, $\sigma T\ne T$, $S\not\subseteq\sigma T$: $R=A_{S,T}\sqcup A_{\sigma S,\sigma T}$, a
+disjoint union of two pieces interchanged by $\sigma$.
+\item[(4b)] $\sigma S\ne S$, $\sigma T\ne T$, $S\subseteq\sigma T$: $R$ is the union of the four pieces
+$A_{L,M}$, and the intersection of any two or more of them has least element $S\cup\sigma S$ or
+greatest element $T\cap\sigma T$; in particular it is nonempty.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Every chain of $R$ lies in one piece: its minimum is strictly above some $L\in\{S,\sigma S\}$ and its
+maximum strictly below some $M\in\{T,\sigma T\}$. The cases are exhaustive. The key observation,
+used repeatedly, is that $V\subseteq\sigma V$ (or $\sigma V\subseteq V$) forces $\sigma V=V$ by
+Lemma~\ref{lem:comparable}; so if $\sigma T\ne T$ then $U\subsetneq T$ and $U\subsetneq\sigma T$
+iff $U\subseteq T\cap\sigma T$, and if $\sigma S\ne S$ then $S\subsetneq U$ and $\sigma S\subsetneq U$
+iff $S\cup\sigma S\subseteq U$. In case (2), an element of both pieces lies above $S\cup\sigma S$ and
+strictly below $T$, so if the intersection is nonempty, $S\cup\sigma S$ lies in it and is its least
+element; $\sigma$ maps $A_{S,T}$ to $A_{\sigma S,\sigma T}=A_{\sigma S,T}$. Case (3) is dual. In
+case (4a), $A_{S,\sigma T}$ and $A_{\sigma S,T}$ are empty (an element would give $S\subseteq\sigma T$),
+and $A_{S,T}\cap A_{\sigma S,\sigma T}=\emptyset$ for the same reason. In case (4b),
+$S\cup\sigma S\subseteq T\cap\sigma T$. A family of at least two distinct pieces either uses both lower
+endpoints $S,\sigma S$---then every member of the intersection contains $S\cup\sigma S$, and
+$S\cup\sigma S$ itself belongs to every piece (it is strictly above $S$ and $\sigma S$ because
+$\sigma S\ne S$, and strictly below $T$ and $\sigma T$ because otherwise $T\subseteq\sigma T$ or
+$\sigma T\subseteq T$)---or it uses a single lower endpoint and hence both upper endpoints, and then
+dually $T\cap\sigma T$ is the greatest element of the intersection.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~D]
+We verify ($\dagger$). Let $(x,y)$ be an open interval, $r=\rk y-\rk x$, and $R$ as in
+Lemma~\ref{lem:interval}. By Lemmas~\ref{lem:interval} and~\ref{lem:transfer},
+$\widetilde H_*(\Delta((x,y));k)\cong\widetilde H_*(\Delta(R);k)^\sigma$. If $r=1$ then $R=\emptyset$ and
+the only homology is $\widetilde H_{-1}=k$, in degree $r-2$; if $r=2$ then $(x,y)$ is a nonempty
+antichain (it contains $[S\cup\{t\}]$ for $t\in T\setminus S$), so its order complex is a nonempty
+$0$-dimensional complex and ($\dagger$) holds. Let $r\ge3$, so each $\Delta(A_{L,M})\cong S^{r-2}$ is
+connected, and write $K_1,K_2,\dots$ for the order complexes of the pieces. Intersections of the
+$K_i$ are order complexes of intersections of pieces, and a poset with a least or greatest element
+has contractible order complex.
+\begin{itemize}
+\item Case (1): $\Delta(R)\cong S^{r-2}$.
+\item Cases (2), (3) with nonempty intersection: $K_1\cap K_2$ is contractible, so Mayer--Vietoris
+gives $\widetilde H_*(\Delta(R))\cong\widetilde H_*(K_1)\oplus\widetilde H_*(K_2)$, concentrated in degree
+$r-2$.
+\item Cases (2), (3) with empty intersection, and case (4a): $\Delta(R)=K_1\sqcup K_2$ with
+$\sigma K_1=K_2$, so $\widetilde H_*(\Delta(R))=\widetilde H_*(K_1)\oplus\widetilde H_*(K_2)\oplus k\cdot\theta$, where
+$\theta=[p_1]-[p_2]\in\widetilde H_0$ for points $p_i\in K_i$. Since $\sigma\theta=-\theta$ and
+$\operatorname{char}k\ne2$, $\theta$ contributes nothing to the invariants.
+\item Case (4b): all intersections of two or more of $K_1,\dots,K_4$ are contractible. Then
+$\widetilde H_*(K_1\cup K_2)=\widetilde H_*(K_1)\oplus\widetilde H_*(K_2)$; next
+$(K_1\cup K_2)\cap K_3=(K_1\cap K_3)\cup(K_2\cap K_3)$ is a union of two contractible complexes with
+contractible intersection, hence acyclic, so $\widetilde H_*(K_1\cup K_2\cup K_3)=\bigoplus_{i\le3}
+\widetilde H_*(K_i)$; and in the same way $(K_1\cup K_2\cup K_3)\cap K_4=\bigcup_{i\le3}(K_i\cap K_4)$ is
+acyclic, so $\widetilde H_*(\Delta(R))=\bigoplus_{i\le 4}\widetilde H_*(K_i)$, concentrated in degree $r-2$.
+\end{itemize}
+In every case $\widetilde H_*(\Delta(R);k)^\sigma$ is concentrated in degree $r-2=\dim\Delta((x,y))$,
+which is ($\dagger$).
+\end{proof}
+
+\begin{remark}
+Over $\mathbb{F}_2$ the transfer fails, and indeed by Corollary~C, $\Delta(\Pbar)$ has non-top
+$\mathbb{F}_2$-homology for $n\ge 6$, so it is not Cohen--Macaulay over $\mathbb{F}_2$ or $\Z$
+(as observed in \cite{HM}). Theorem~D also gives the nonnegativity of the $h$-vectors listed
+in~\cite{HM}.
+\end{remark}
+
+\section{Examples: the hypotheses are needed}\label{sec:examples}
+
+\begin{example}[$(\star)$ cannot be dropped]
+Let $P=\{a,b,c,d\}$ with $a,b<c,d$ and let $w$ swap $a\leftrightarrow b$ and
+$c\leftrightarrow d$. Then $L(c)=\{a,b\}$ has no greatest element. Here $\Delta(P)$ is a
+$4$-cycle on which $w$ acts as a rotation by a half-turn, so $\real{\Delta(P)}/w$ is a circle,
+whereas $P/w$ is a $2$-element chain and $\Delta(P/w)$ is contractible. In random tests
+(Section~\ref{sec:verification}) about a third of the posets violating $(\star)$ have
+$\widetilde H_*(\Delta(P/w))\ne\widetilde H_*(\real{\Delta(P)}/w)$.
+\end{example}
+
+\begin{example}[groups of order $3$]
+Let $C_3$ act on $B_3$ by cyclically permuting $\{1,2,3\}$. Then $B_3/C_3$ is a chain, so
+$\Delta(\overline{B_3/C_3})$ is an edge, while $\real{\Delta(\overline{B}_3)}/C_3$ is a hexagon modulo a rotation
+by $120^\circ$, a circle. So Theorem~A has no direct analogue for larger groups; the proof uses
+$|G|=2$ in Step~2, where the identifications inside the cone $A$ come from a single
+$w$-invariant subcone.
+\end{example}
+
+\section{Verification}\label{sec:verification}
+
+\subsection*{Computer calculations}
+All code is in the accompanying repository (\texttt{computations/}, run with
+\texttt{run\_all.sh}). We computed:
+\begin{enumerate}
+\item $\widetilde H_*(\Delta(\Pbar))$ for $2\le n\le 10$, from ranks of boundary matrices over
+$\mathbb{F}_2$, $\mathbb{F}_3$, and (for $n\le 9$) $\mathbb{F}_{2^{31}-1}$, and $\mathbb{F}_5$ for $n=10$.
+The results agree with Corollary~C; see Table~\ref{tab:homology}. For $n=10$ the complex has
+$43{,}689{,}331$ simplices; its $\mathbb{F}_2$-Betti numbers are $1,1,1,1$ in degrees $5,6,7,8$ and
+it is acyclic over $\mathbb{F}_3$ and $\mathbb{F}_5$, which by universal coefficients means exactly one
+cyclic $2$-group in each of $\widetilde H_5,\widetilde H_7$, no free part, and no $3$- or $5$-torsion.
+\item The homology of the geometric quotient, via the coinvariant chain complex, for $n\le 8$; it
+agrees with that of $\Delta(\Pbar)$.
+\item For $n\le 7$, every fibre $\Phi_y$ in the proof of Theorem~A is acyclic.
+\item For every involution of $[n]$, $n\le 7$, $\widetilde H_*(\Delta(\Bbar/\sigma))=
+\widetilde H_*(\Delta(\Bbar)/\sigma)$. For the cyclic groups generated by a $3$-cycle, a $4$-cycle,
+or the $n$-cycle ($3\le n\le 7$) it fails, while for the Klein group $\langle(12),(34)\rangle$ both sides
+are acyclic.
+\item $700$ random posets with an involution: all $228$ satisfying $(\star)$ have
+$\widetilde H_*(\Delta(P/w))=\widetilde H_*(\real{\Delta(P)}/w)$; $165$ of the $472$ violating $(\star)$ do not.
+\item Every open interval of $P_n$ has homology only in the top degree over $\mathbb{F}_3$ for
+$n\le 8$ ($2{,}877$ intervals for $n=8$) and over $\mathbb{F}_5$ for $n\le 7$; over $\mathbb{F}_2$
+this fails from $n=6$ on, as it must.
+\end{enumerate}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}rrrl@{}}
+\toprule
+$n$ & $|\Pbar|$ & simplices of $\Delta(\Pbar)$ & $\widetilde H_*(\Delta(\Pbar);\Z)$ (computed $=$ Corollary~C)\\
+\midrule
+2 & 1 & 1 & $0$\\
+3 & 4 & 7 & $0$\\
+4 & 8 & 34 & $\widetilde H_2=\Z$\\
+5 & 18 & 244 & $\widetilde H_3=\Z$\\
+6 & 34 & 1{,}963 & $\widetilde H_3=\Z/2$\\
+7 & 70 & 19{,}699 & $\widetilde H_4=\Z/2$\\
+8 & 134 & 228{,}058 & $\widetilde H_4=\Z/2,\ \widetilde H_6=\Z$\\
+9 & 270 & 2{,}957{,}644 & $\widetilde H_5=\Z/2,\ \widetilde H_7=\Z$\\
+10 & 526 & 43{,}689{,}331 & $\widetilde H_5=\Z/2,\ \widetilde H_7=\Z/2$\\
+\bottomrule
+\end{tabular}
+\caption{Direct computation. Torsion is determined from the $\mathbb{F}_2$, $\mathbb{F}_3$ (and
+$\mathbb{F}_5$, or large-prime) ranks; ``$\Z/2$'' means a single cyclic $2$-group, which
+Corollary~C identifies as $\Z/2$.}
+\label{tab:homology}
+\end{table}
+
+\subsection*{Lean formalization}
+\begin{sloppypar}
+The repository contains a Lean~4 project (\texttt{lean/}, Lean 4.37.1, no Mathlib) that proves,
+with no \texttt{sorry} and no axioms beyond Lean's standard \texttt{propext},
+\texttt{Classical.choice}, \texttt{Quot.sound}:
+\begin{itemize}
+\item for an arbitrary poset with an order-preserving involution (so $G=\{1,w\}$):
+Lemma~\ref{lem:comparable} (\texttt{fixed\_of\_comparable}), Lemma~\ref{lem:quotient} (\texttt{qle\_antisymm},
+\texttt{lift\_chain}), Lemma~\ref{lem:regular} (\texttt{fixed\_of\_subset\_chain}, \texttt{condB}),
+that $\varphi$ is well defined and monotone (\texttt{phi\_mono}), the description of the fibres
+(\texttt{fiber\_cases}, \texttt{fiber\_rep}, \texttt{ident\_subset}), and the consequences of
+$(\star)$ used in Step~2 (\texttt{meet\_fixed}, \texttt{meet\_ideal}, \texttt{insert\_isChain},
+\texttt{wImg\_insert});
+\item for $B_n$ with an arbitrary involution of $[n]$, and for $w_0$:
+hypothesis $(\star)$ (\texttt{properPoset\_star}, \texttt{w0\_star});
+\item the combinatorial content of Lemmas~\ref{lem:interval} and~\ref{lem:pieces} (\texttt{qlt\_iff},
+\texttt{R\_iff\_interval}, \texttt{RPoset\_star}, \texttt{R\_iff\_pieces}, \texttt{chain\_in\_piece},
+\texttt{cases\_exhaustive}, \texttt{case1}--\texttt{case4b\_greatest});
+\item the index bookkeeping of Corollary~C for all $n\ge 2$ and all $i$
+(\texttt{hmFormula\_eq\_joinFormula});
+\item that $(\star)$ fails for the example of Section~\ref{sec:examples} (\texttt{bowtie\_not\_star}).
+\end{itemize}
+\end{sloppypar}
+Not formalized: Proposition~\ref{prop:subdivision} (a homeomorphism of geometric realizations),
+Theorem~\ref{thm:quillen}, Lemmas~\ref{lem:collapse}, \ref{lem:cone}, \ref{lem:transfer},
+Proposition~\ref{prop:geometric}, the homology of $\RP^m$, and the Mayer--Vietoris arguments.
+These are standard facts of algebraic topology for which no Lean library currently provides the
+needed infrastructure (order complexes and their realizations, orbit spaces, Quillen's fiber
+lemma).
+
+\subsection*{AI disclosure}
+The results, proofs, Lean code, computer calculations and text of this note were produced by the
+AI model Claude (Anthropic) in a session directed by the author, who is responsible for posting
+it. The note has not yet been peer reviewed.
+
+\begin{thebibliography}{99}
+
+\bibitem{BK} E.~Babson and D.~N.~Kozlov, \emph{Group actions on posets}, J. Algebra
+\textbf{285} (2005), 439--450.
+
+\bibitem{Bjorner} A.~Bj\"orner, \emph{Topological methods}, in: Handbook of Combinatorics,
+Vol.~II, Elsevier, Amsterdam, 1995, 1819--1872.
+
+\bibitem{Bredon} G.~E.~Bredon, \emph{Introduction to Compact Transformation Groups}, Academic
+Press, New York, 1972.
+
+\bibitem{HM} J.~Hallam and J.~Machacek, \emph{The Boolean algebra and its quotient by the long
+element}, arXiv:2612.27754 (2026).
+
+\bibitem{Hatcher} A.~Hatcher, \emph{Algebraic Topology}, Cambridge University Press, 2002.
+
+\bibitem{Milnor} J.~Milnor, \emph{Construction of universal bundles.~II}, Ann. of Math. (2)
+\textbf{63} (1956), 430--436.
+
+\bibitem{Quillen} D.~Quillen, \emph{Homotopy properties of the poset of nontrivial $p$-subgroups of
+a group}, Adv. Math. \textbf{28} (1978), 101--128.
+
+\bibitem{Reiner} V.~Reiner, \emph{Quotients of Coxeter complexes and $P$-partitions}, Mem. Amer.
+Math. Soc. \textbf{95} (1992), no.~460.
+
+\bibitem{Wachs} M.~L.~Wachs, \emph{Poset topology: tools and applications}, in: Geometric
+Combinatorics, IAS/Park City Math. Ser. \textbf{13}, Amer. Math. Soc., 2007, 497--615.
+
+\end{thebibliography}
+
+\end{document}

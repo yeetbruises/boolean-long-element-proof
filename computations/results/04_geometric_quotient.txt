@@ -1,0 +1,5 @@
+n=4 geometric quotient Δ(B̄n)/w0: ['H~_2: Z^1']
+n=5 geometric quotient Δ(B̄n)/w0: ['H~_3: Z^1']
+n=6 geometric quotient Δ(B̄n)/w0: ['H~_3: Z^0 + (2-torsion x1)']
+n=7 geometric quotient Δ(B̄n)/w0: ['H~_4: Z^0 + (2-torsion x1)']
+n=8 geometric quotient Δ(B̄n)/w0: ['H~_4: Z^0 + (2-torsion x1)', 'H~_6: Z^1']

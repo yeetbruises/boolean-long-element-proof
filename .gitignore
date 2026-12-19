@@ -1,0 +1,7 @@
+lean/.lake/
+computations/rank
+computations/bigq
+computations/__pycache__/
+paper/*.aux
+paper/*.log
+paper/*.out

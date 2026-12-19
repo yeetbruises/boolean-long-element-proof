@@ -1,0 +1,2 @@
+(star holds, homology same) -> count: {(False, False): 90, (True, True): 149, (False, True): 161}
+(star holds, homology same) -> count: {(False, True): 146, (True, True): 79, (False, False): 75}

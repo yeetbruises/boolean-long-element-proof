@@ -6,6 +6,12 @@ problems posed in
 > J. Hallam and J. Machacek, *The Boolean algebra and its quotient by the long element*,
 > [arXiv:2612.27754](https://arxiv.org/abs/2612.27754) (17 December 2026).
 
+Credit to: https://isitsolved.com/journal/2612.01598/the-boolean-algebra-modulo-an-involution-question-3-8-and
+This solution was published 17 hours before mine. Mine goes a step further in some instances by:
+- Adding Lean verification
+- Computing homology at n=10
+- The theorum workking for any finite poset meeting the (*) condition. Theirs is stated for involution-invarient, order-convex subsets of boolean algebra.
+
 Let `P_n = B_n / w_0` be the quotient of the Boolean algebra by the long element of `S_n`, and
 `Δ(P̄_n)` the order complex of its proper part.
 
